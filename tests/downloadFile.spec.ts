@@ -19,3 +19,42 @@
 
 // 8. Validate if the same filename is available inside the download folder or not
 
+import {test, expect} from '@playwright/test'
+import path from 'path'
+
+test("Handling file download scenarios", async ({page})=>{
+    await page.goto("https://demoqa.com/upload-download")
+
+    const downloadResult = page.waitForEvent("download")
+    console.log(downloadResult);
+    
+    await page.locator("#downloadButton").click()
+
+    const download = await downloadResult
+    console.log(download);
+    
+
+    // "C:\Users\pkroy\OneDrive\Pictures\PWTSOctMor26\tests"
+
+    console.log(__dirname)
+
+    const downloadDir = await path.join(__dirname, "../downloads")
+    console.log(downloadDir);
+
+    // Get the file name of the downloaded file
+    // suggestedFilename() - Return the downloaded file name
+
+    const fileName = await download.suggestedFilename()
+    console.log(fileName);
+
+    const filePath = await path.join(downloadDir, fileName)
+    console.log(filePath);
+    
+    await download.saveAs(filePath)
+
+    await expect(filePath).toContain("sampleFile.jpeg")
+    
+})
+
+// Object
+// Class / Inhertance
