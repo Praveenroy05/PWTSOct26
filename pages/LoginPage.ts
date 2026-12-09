@@ -29,13 +29,19 @@ async launchURL(url:string){
 }
 
 
-async loginIntoApplication(){
-
+async loginIntoApplication(username:string, password:string){
+    await this.email.fill(username)
+    await this.password.fill(password)
+    await this.loginBtn.click()
 }
 
-async invalidLogin(){
+async invalidLogin(username:string, incorrectPassword:string){
+    await this.email.fill(username)
+    await this.password.fill(incorrectPassword)
+    await this.loginBtn.click()
     
 }
 
 
 }
+
