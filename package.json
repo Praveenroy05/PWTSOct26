@@ -3,7 +3,10 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "fullTest": "npx playwright test",
+    "lpTest":"npx playwright test tests/LoginPageTest.spec.ts"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Praveenroy05/PWTSOct26.git"
@@ -18,6 +21,7 @@
   "homepage": "https://github.com/Praveenroy05/PWTSOct26#readme",
   "devDependencies": {
     "@playwright/test": "^1.64.1",
-    "@types/node": "^26.6.5"
+    "@types/node": "^26.6.5",
+    "xlsx": "^0.18.5"
   }
 }

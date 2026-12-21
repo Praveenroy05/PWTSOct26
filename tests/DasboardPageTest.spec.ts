@@ -21,8 +21,7 @@ test.beforeEach(async ({page})=>{
 
 test("Search and add the product to the cart", async ()=>{
     await dp.searchProduct(productName, 1)
-    await expect(dp.addToCartMessage).toHaveText("Product Added To Cart")
-    
+    await expect(dp.addToCartMessage).toHaveText("Product Added To Cart")   
 })
 
 test("Search and view the product details", async ()=>{

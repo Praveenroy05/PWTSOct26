@@ -4,5 +4,4 @@
     "password":"Testing@1234",
     "incorrectPassword": "Test",
     "errorMessage": "Incorrect email or password."
-     
 }

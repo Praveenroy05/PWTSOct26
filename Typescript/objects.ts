@@ -32,3 +32,43 @@ const obj1 =
 
 // class
 
+
+const data1= 
+[
+  {
+    url: 'https://rahulshettyacademy.com/client',
+    username: 'testnHNK@gmail.com',
+    password: 'Testing@1234',
+    productName: 'ADIDAS ORIGINAL',
+    successMessage: 'Product Added To Cart'
+  },
+  {
+    url: 'https://rahulshettyacademy.com/client',
+    username: 'testnHNK@gmail.com',
+    password: 'Testing@1234',
+    productName: 'ZARA COAT 3',
+    successMessage: 'Product Added To Cart'
+  },
+  {
+    url: 'https://rahulshettyacademy.com/client',
+    username: 'testnHNK@gmail.com',
+    password: 'Testing@1234',
+    productName: 'iphone 13 pro',
+    successMessage: 'Product Added To Cart'
+  }
+]
+
+for(let ele of data1){
+    console.log(ele.productName);
+}
+
+const ele = 
+{
+    url: 'https://rahulshettyacademy.com/client',
+    username: 'testnHNK@gmail.com',
+    password: 'Testing@1234',
+    productName: 'ADIDAS ORIGINAL',
+    successMessage: 'Product Added To Cart'
+}
+
+console.log(ele.productName);
