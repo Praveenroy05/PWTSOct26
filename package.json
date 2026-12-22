@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "fullTest": "npx playwright test",
-    "lpTest":"npx playwright test tests/LoginPageTest.spec.ts"
+    "lpTest": "npx playwright test tests/LoginPageTest.spec.ts",
+    "test:prod": "set ENV=prod&& npx playwright test tests/LoginPageTestUsingEnv.spec.ts"
   },
   "repository": {
     "type": "git",
@@ -22,6 +23,7 @@
   "devDependencies": {
     "@playwright/test": "^1.64.1",
     "@types/node": "^26.6.5",
+    "dotenv": "^18.0.10",
     "xlsx": "^0.18.5"
   }
 }
