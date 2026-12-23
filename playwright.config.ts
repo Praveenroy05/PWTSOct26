@@ -16,8 +16,6 @@ const ENV_NAME = process.env.ENV || 'qa'
 
 dotenv.config({ path: path.resolve(__dirname, 'testdata',`${ENV_NAME}.env`) });
 
-console.log(process.env);
-console.log(process.env.BASE_URL);
 
 
 /*
@@ -42,7 +40,7 @@ fileName.test.ts
 export default defineConfig({
   testDir: './tests',
   /* Run tests in files in parallel */
-  fullyParallel: false,
+  fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
@@ -51,6 +49,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : 2,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: 'html',
+  timeout: 60000,
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
@@ -60,10 +59,11 @@ export default defineConfig({
     trace: 'on',
     screenshot: 'on',
     video: 'on',
-    headless: false,
-    launchOptions:{
-      slowMo:1000
-    }
+    headless: true,
+    // launchOptions:{
+    //   slowMo:1000
+    // },
+
   },
 
   /* Configure projects for major browsers */

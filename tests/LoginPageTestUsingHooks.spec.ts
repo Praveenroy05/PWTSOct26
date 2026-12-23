@@ -6,21 +6,30 @@ const username = "testnHNK@gmail.com"
 const password = "Testing@1234"
 const incorrectPassword = "Test"
 
+test.describe.configure({mode:'serial'})
+
 let lp : LoginPage
 test.beforeEach(async ({page})=>{
     lp = new LoginPage(page)
     await lp.launchURL(url)
 })
 
-test("Login into application with correct credentials", async ({page})=>{
-    await lp.loginIntoApplication(username, password)
-    await expect(lp.homePageIdentifier).toBeVisible()
-})
+test.describe("Login Page Test Cases", async ()=>{
+    test("Login into application with correct credentials", async ({page})=>{
+        await test.step("Login into application", async ()=>{
+            await lp.loginIntoApplication(username, password)
+        })
+        await test.step("Validate if login is successful", async ()=>{
+            await expect(lp.homePageIdentifier).toBeVisible()
+        })
+    })
 
-test("Login into application with incorrect credentials", async ({page})=>{
-    await lp.invalidLogin(username, incorrectPassword)
-    await expect(lp.errorMessage).toHaveText("Incorrect email or password.")
-    
+    test("Login into application with incorrect credentials", async ({page})=>{
+        await lp.invalidLogin(username, incorrectPassword)
+        await expect(lp.errorMessage).toHaveText("Incorrect email or password.")
+        
+    })
+
 })
 
 // Hooks

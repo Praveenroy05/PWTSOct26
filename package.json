@@ -6,7 +6,10 @@
   "scripts": {
     "fullTest": "npx playwright test",
     "lpTest": "npx playwright test tests/LoginPageTest.spec.ts",
-    "test:prod": "set ENV=prod&& npx playwright test tests/LoginPageTestUsingEnv.spec.ts"
+    "test:prod": "set ENV=prod&& npx playwright test tests/LoginPageTestUsingEnv.spec.ts",
+    "smokeTest:prod": "set ENV=prod&& npx playwright test -g @smoke",
+    "regressionTest:prod": "set ENV=prod&& npx playwright test -g @regression"
+
   },
   "repository": {
     "type": "git",

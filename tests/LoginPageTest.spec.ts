@@ -6,14 +6,14 @@ const username = "testnHNK@gmail.com"
 const password = "Testing@1234"
 const incorrectPassword = "Test"
 
-test("Login into application with correct credentials", async ({page})=>{
+test("Login into application with correct credentials",{tag: '@smoke'}, async ({page})=>{
     const lp = new LoginPage(page)
     await lp.launchURL(url)
     await lp.loginIntoApplication(username, password)
     await expect(lp.homePageIdentifier).toBeVisible()
 })
 
-test("Login into application with incorrect credentials", async ({page})=>{
+test("Login into application with incorrect credentials", {tag: '@regression'}, async ({page})=>{
     const lp = new LoginPage(page)
     await lp.launchURL(url)
     await lp.invalidLogin(username, incorrectPassword)
