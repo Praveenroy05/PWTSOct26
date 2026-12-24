@@ -9,7 +9,6 @@
     "test:prod": "set ENV=prod&& npx playwright test tests/LoginPageTestUsingEnv.spec.ts",
     "smokeTest:prod": "set ENV=prod&& npx playwright test -g @smoke",
     "regressionTest:prod": "set ENV=prod&& npx playwright test -g @regression"
-
   },
   "repository": {
     "type": "git",
@@ -26,6 +25,8 @@
   "devDependencies": {
     "@playwright/test": "^1.64.1",
     "@types/node": "^26.6.5",
+    "allure-commandline": "^2.46.2",
+    "allure-playwright": "^3.16.0",
     "dotenv": "^18.0.10",
     "xlsx": "^0.18.5"
   }
