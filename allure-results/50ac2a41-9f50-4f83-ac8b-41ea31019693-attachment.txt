@@ -1,0 +1,5 @@
+{
+  token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OGY5YjM0YmY2NjlkNmNiMGEyNjFmOWQiLCJ1c2VyRW1haWwiOiJ0ZXN0bkhOS0BnbWFpbC5jb20iLCJ1c2VyTW9iaWxlIjo5OTIzNDU2NzgxLCJ1c2VyUm9sZSI6ImN1c3RvbWVyIiwiaWF0IjoxNzk4NTk4ODk5LCJleHAiOjE4MzAxNTY0OTl9.7Lb5etfLvETOT4mk9sgbqJqCSYmuoiAiJzCOzSOfY8M',
+  userId: '68f9b34bf669d6cb0a261f9d',
+  message: 'Login Successfully'
+}
